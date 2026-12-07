@@ -21,6 +21,9 @@ Point = tuple[float, float]
 def session(expected: str | None = None):
     if os.name != "nt":
         raise RuntimeError("A Windows PC with desktop AutoCAD is required.")
+    profile = os.environ.get("LOCALAPPDATA")
+    if profile and (Path(profile) / "AlameriAutoCADMCP.disabled").exists():
+        raise RuntimeError("AutoCAD MCP access is OFF. Enable it on the Alameri MCP toolbar.")
     import pythoncom
     import win32com.client
     with lock:

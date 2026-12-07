@@ -57,3 +57,14 @@ Output defaults to the project's `drawings` folder. Set `ALAMERI_CAD_ROOT` befor
 > Read the active AutoCAD drawing. Verify units against one written dimension. Measure available closed boundaries and openings, record the source and calculation for each quantity, and flag ambiguous boundaries or missing dimensions. Inspect block definitions separately and avoid double-counting their contents. Add an editable BOQ table beside the plan with readable text and save a new DWG. Report the available and pending quantities.
 
 For nested blocks, apply each reference's insertion, scale and rotation before using definition geometry as instance geometry. Check AutoCAD's reported hatch area against visible loops where possible. Drawings with proxy objects, unresolved references or ambiguous boundaries can require a manual check in AutoCAD. Treat quantity totals as takeoff results scoped to the inspected sheets.
+
+## AutoCAD toolbar (v0.2.0)
+
+In desktop AutoCAD on Windows, run `APPLOAD` and load `Alameri-MCP-Toolbar.lsp` from an approved trusted folder. Use the Startup Suite in APPLOAD to load it in future sessions.
+
+- **MCP On / Off** enables or blocks new CAD requests from the running MCP server for the current Windows user. It does not start the Python process or interrupt a request already in progress.
+- **MCP Status** shows the local access switch. The client still starts its own stdio server, or uses the running HTTP server for a tunnel.
+- **Contact Dr. Alameri** displays the author and opens the project's GitHub Issues for support.
+- **MCP Updates** opens the GitHub Releases page. In GitHub, select Watch > Custom > Releases for notifications about newly published versions. Install new versions manually.
+
+Toolbar commands are also available at the AutoCAD command line: ALAMERIMCPBAR, ALAMERIMCPTOGGLE, ALAMERIMCPSTATUS, ALAMERIMCPCONTACT, ALAMERIMCPUPDATES.

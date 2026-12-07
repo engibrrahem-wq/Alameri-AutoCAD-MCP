@@ -1,0 +1,85 @@
+;;; Alameri AutoCAD MCP - Windows toolbar
+;;; Dr. Ibrahim M.A. Alameri
+(vl-load-com)
+
+(defun alameri:flag (/ base)
+  (setq base (getenv "LOCALAPPDATA"))
+  (if base (strcat base "\\AlameriAutoCADMCP.disabled"))
+)
+
+(defun c:ALAMERIMCPSTATUS (/ flag)
+  (setq flag (alameri:flag))
+  (cond
+    ((not flag) (alert "Alameri MCP: LOCALAPPDATA is unavailable."))
+    ((findfile flag) (alert "Alameri MCP access: OFF."))
+    (T (alert "Alameri MCP access: ON. Start the MCP server from your client to connect."))
+  )
+  (princ)
+)
+
+(defun c:ALAMERIMCPTOGGLE (/ flag stream)
+  (setq flag (alameri:flag))
+  (cond
+    ((not flag) (alert "Alameri MCP: LOCALAPPDATA is unavailable."))
+    ((findfile flag)
+      (if (vl-file-delete flag)
+        (alert "Alameri MCP access: ON.")
+        (alert "Alameri MCP could not enable access. Try again as the same Windows user.")
+      ))
+    (T
+      (if (setq stream (open flag "w"))
+        (progn
+          (write-line "AutoCAD MCP access disabled by the user." stream)
+          (close stream)
+          (alert "Alameri MCP access: OFF. New CAD requests are blocked.")
+        )
+        (alert "Alameri MCP could not disable access. Check your Windows user profile.")
+      ))
+  )
+  (princ)
+)
+
+(defun c:ALAMERIMCPCONTACT ()
+  (alert "Dr. Ibrahim M.A. Alameri\nAutoCAD MCP | Training and support\nGitHub: engibrrahem-wq\nUse GitHub Issues for project questions.")
+  (startapp "explorer.exe" "https://github.com/engibrrahem-wq/Alameri-AutoCAD-MCP/issues")
+  (princ)
+)
+
+(defun c:ALAMERIMCPUPDATES ()
+  (startapp "explorer.exe" "https://github.com/engibrrahem-wq/Alameri-AutoCAD-MCP/releases")
+  (princ)
+)
+
+(defun alameri:button (bar index label description macro icon / button folder small large)
+  (setq button (vla-AddToolbarButton bar index label description macro :vlax-false))
+  (if (setq folder (findfile "Alameri-MCP-Toolbar.lsp"))
+    (progn
+      (setq folder (vl-filename-directory folder)
+            small (strcat folder "\\alameri-" icon "-16.bmp")
+            large (strcat folder "\\alameri-" icon "-32.bmp"))
+      (if (and (findfile small) (findfile large))
+        (vl-catch-all-apply 'vla-SetBitmaps (list button small large))
+      )
+    )
+  )
+)
+
+(defun c:ALAMERIMCPBAR (/ menu-group bars bar)
+  (setq menu-group (vla-Item (vla-get-MenuGroups (vlax-get-acad-object)) 0)
+        bars (vla-get-Toolbars menu-group)
+        bar (vl-catch-all-apply 'vla-Item (list bars "Alameri MCP")))
+  (if (vl-catch-all-error-p bar)
+    (progn
+      (setq bar (vla-Add bars "Alameri MCP"))
+      (alameri:button bar 0 "MCP On / Off" "Toggle access to the drawing" "^C^CALAMERIMCPTOGGLE " "power")
+      (alameri:button bar 1 "MCP Status" "Show whether access is enabled" "^C^CALAMERIMCPSTATUS " "status")
+      (alameri:button bar 2 "Contact Dr. Alameri" "Show author and open GitHub support" "^C^CALAMERIMCPCONTACT " "contact")
+      (alameri:button bar 3 "MCP Updates" "Open official GitHub releases" "^C^CALAMERIMCPUPDATES " "update")
+    )
+  )
+  (vla-put-Visible bar :vlax-true)
+  (princ)
+)
+
+(c:ALAMERIMCPBAR)
+(princ)
