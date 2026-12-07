@@ -68,3 +68,5 @@ In desktop AutoCAD on Windows, run `APPLOAD` and load `Alameri-MCP-Toolbar.lsp` 
 - **MCP Updates** opens the GitHub Releases page. In GitHub, select Watch > Custom > Releases for notifications about newly published versions. Install new versions manually.
 
 Toolbar commands are also available at the AutoCAD command line: ALAMERIMCPBAR, ALAMERIMCPTOGGLE, ALAMERIMCPSTATUS, ALAMERIMCPCONTACT, ALAMERIMCPUPDATES.
+
+If you previously loaded the preview toolbar, reload the updated LSP to repair its existing buttons. The toolbar docks at the top of AutoCAD. Run ALAMERIMCPICONS once and select alameri-power-16.bmp from the extracted folder if the buttons show question marks. This remembers the icon folder in your AutoCAD profile. Keep all BMP files beside one another.
