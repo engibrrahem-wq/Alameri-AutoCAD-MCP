@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+drawings/
+*.dwg
+*.dxf
+*.bak
+.env
